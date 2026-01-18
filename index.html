@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Mythic Brokers & Dispatchers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#d4af37;
+      --royal:#2b1b5a;
+      --midnight:#0b0f2b;
+      --ink:#0a0a12;
+      --mist:#e9e6ff;
+      --aura:#7c5cff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,Arial;background:radial-gradient(1200px 600px at 70% -10%, #2b1b5a 0%, #0b0f2b 45%, #050712 75%, #02030a 100%);color:#f5f3ff;overflow-x:hidden}
+
+    /* Decorative aura */
+    .aura{position:fixed;inset:auto -20% -40% -20%;height:60vh;background:radial-gradient(60% 60% at 50% 50%, rgba(124,92,255,.35), transparent 70%);filter:blur(40px);pointer-events:none;animation:float 14s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(10,10,18,.9), rgba(10,10,18,.7));backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.25)}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+    .brand{font-family:Cinzel,serif;letter-spacing:.08em;font-weight:800;color:var(--gold)}
+    .nav a{color:#ddd;text-decoration:none;margin-left:18px;position:relative}
+    .nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--aura));transition:.35s}
+    .nav a:hover::after{width:100%}
+
+    /* Hero */
+    .hero{max-width:1200px;margin:90px auto 40px;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .badge{display:inline-block;border:1px solid rgba(212,175,55,.5);padding:8px 14px;border-radius:999px;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-family:Cinzel,serif;font-size:clamp(40px,5vw,68px);line-height:1.05;margin:18px 0 12px}
+    .grad{background:linear-gradient(90deg,var(--gold),#fff1b3,var(--aura));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:#d7d5ff;max-width:560px}
+    .cta{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+    .btn{padding:14px 22px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:linear-gradient(180deg, rgba(212,175,55,.15), rgba(212,175,55,.05));color:#fff;text-decoration:none;transition:.35s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .btn.primary{background:linear-gradient(180deg, #f1d87a, #c8a93a);color:#120d02;border-color:#f5e08a}
+    .btn:hover{transform:translateY(-3px) scale(1.01)}
+
+    /* Mythic card */
+    .card{position:relative;border-radius:22px;padding:26px;border:1px solid rgba(124,92,255,.35);background:linear-gradient(180deg, rgba(124,92,255,.12), rgba(124,92,255,.04));box-shadow:0 30px 60px rgba(0,0,0,.6);overflow:hidden}
+    .card::before{content:"";position:absolute;inset:-1px;background:conic-gradient(from 0deg, transparent, rgba(212,175,55,.8), transparent 25%, rgba(124,92,255,.8), transparent 50%, rgba(212,175,55,.8), transparent 75%);opacity:.35;filter:blur(14px);animation:spin 10s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Sections */
+    section{max-width:1200px;margin:80px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .feat{border:1px solid rgba(212,175,55,.25);border-radius:18px;padding:22px;background:linear-gradient(180deg, rgba(43,27,90,.6), rgba(11,15,43,.6));transition:.35s}
+    .feat:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+
+    /* CSS-only accordion (functions without JS) */
+    .accordion input{display:none}
+    .accordion label{display:block;padding:18px;border:1px solid rgba(212,175,55,.3);border-radius:14px;margin-bottom:10px;cursor:pointer;background:rgba(10,10,18,.6)}
+    .accordion .panel{max-height:0;overflow:hidden;transition:max-height .6s ease;padding:0 18px}
+    .accordion input:checked ~ .panel{max-height:300px;padding:18px}
+
+    /* Modal via :target */
+    .modal{position:fixed;inset:0;background:rgba(5,7,18,.8);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.35s}
+    .modal:target{opacity:1;pointer-events:auto}
+    .modal .box{max-width:520px;border-radius:22px;padding:26px;border:1px solid rgba(212,175,55,.4);background:linear-gradient(180deg, rgba(43,27,90,.9), rgba(11,15,43,.9))}
+
+    footer{border-top:1px solid rgba(212,175,55,.25);padding:40px 20px;text-align:center;color:#cfcaff}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="aura"></div>
+  <header>
+    <div class="nav">
+      <div class="brand">ROYAL • MYTHIC</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">Elite Logistics Guild</span>
+        <h1><span class="grad">Brokers & Dispatchers</span><br/>for a Royal Road</h1>
+        <p>Command your fleet with mythic precision. We connect carriers to golden lanes, optimize routes, and protect your margins with legendary strategy.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Start Your Quest</a>
+          <a class="btn" href="#modal">See How It Works</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Why Choose Us</h3>
+        <ul style="margin-top:14px;line-height:1.9;color:#e8e6ff">
+          <li>✨ Mythic load matching</li>
+          <li>👑 Royal-rate negotiation</li>
+          <li>🛡️ 24/7 Guardian dispatch</li>
+          <li>⚔️ Margin protection</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">Services</h2>
+      <div class="grid">
+        <div class="feat"><h3>Brokerage</h3><p>Premium freight brokerage with enchanted market insight and royal negotiation.</p></div>
+        <div class="feat"><h3>Dispatch</h3><p>24/7 route mastery, load planning, and carrier support with guardian-level care.</p></div>
+        <div class="feat"><h3>Optimization</h3><p>CSS-only dashboards? No JS needed—our process still feels magical and fast.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">About the Guild</h2>
+      <p style="max-width:760px;color:#dcd9ff">Born in the midnight halls, we blend strategy, speed, and honor to move your kingdom forward.</p>
+    </section>
+
+    <section id="faq">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">FAQ (CSS Functions)</h2>
+      <div class="accordion">
+        <input id="q1" type="checkbox"><label for="q1">How do we start?</label><div class="panel">Click “Start Your Quest” and send us your fleet details.</div>
+        <input id="q2" type="checkbox"><label for="q2">Is this really HTML & CSS only?</label><div class="panel">Yes. Animations, accordion, modal, transitions—no JavaScript.</div>
+        <input id="q3" type="checkbox"><label for="q3">Do you protect margins?</label><div class="panel">Absolutely. Royal negotiation and mythic market insight.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">Contact</h2>
+      <div class="card">
+        <p>Send a raven: <b>guild@royalmythic.com</b></p>
+        <p>Or open the modal to see our process.</p>
+      </div>
+    </section>
+      <section id="roadmap">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">Royal Roadmap</h2>
+      <div class="grid">
+        <div class="feat"><h3>Phase I – Awakening</h3><p>Onboard your fleet, analyze lanes, and unlock mythic opportunities.</p></div>
+        <div class="feat"><h3>Phase II – Expansion</h3><p>Scale routes, grow margins, and dominate golden corridors.</p></div>
+        <div class="feat"><h3>Phase III – Ascension</h3><p>Elite dispatch mastery with 24/7 guardian support.</p></div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">Hall of Legends</h2>
+      <div class="grid">
+        <div class="feat"><h3>King Freight</h3><p>“Best brokers we ever worked with. Our profit doubled.”</p></div>
+        <div class="feat"><h3>Dragon Logistics</h3><p>“Royal service. Legendary dispatchers.”</p></div>
+        <div class="feat"><h3>Phoenix Transport</h3><p>“They treat your fleet like a kingdom.”</p></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:40px;margin-bottom:18px">Royal Pricing</h2>
+      <div class="grid">
+        <div class="feat"><h3>Silver Plan</h3><p>Starter dispatch – 5% per load</p></div>
+        <div class="feat"><h3>Gold Plan</h3><p>Premium brokerage – 7% per load</p></div>
+        <div class="feat"><h3>Mythic Plan</h3><p>Elite full service – 10% per load</p></div>
+      </div>
+    </section>
+
+    <section id="cta-big">
+      <h2 class="grad" style="font-family:Cinzel,serif;font-size:44px;margin-bottom:18px">Join the Guild Today</h2>
+      <p style="max-width:700px;color:#dcd9ff">Your fleet deserves a royal road. Step into the mythic era of logistics and let us dispatch your victory.</p>
+      <div class="cta"><a class="btn primary" href="#contact">Start Your Quest</a></div>
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="box">
+      <h3 class="grad">How It Works</h3>
+      <ol style="margin-top:10px;line-height:1.8">
+        <li>Join the Guild</li>
+        <li>Share fleet details</li>
+        <li>We dispatch your victory</li>
+      </ol>
+      <a href="#" class="btn" style="display:inline-block;margin-top:14px">Close</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Royal Mythic Brokers & Dispatchers</footer>
+</body>
+</html>
